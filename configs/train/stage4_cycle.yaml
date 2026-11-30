@@ -1,0 +1,7 @@
+defaults:
+  - stage3_fgw
+  - _self_
+name: stage4
+stage: 4
+losses:
+  cycle: true

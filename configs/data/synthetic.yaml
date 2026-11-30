@@ -1,0 +1,24 @@
+# Planted-structure toy data used by every mock test (CPU, no downloads).
+name: synthetic
+dataset: synthetic
+variant: planted_stages
+raw_dir: null
+processed_dir: null
+features_dir: null
+splits_dir: ${paths.data_root}/splits/${data.name}
+cameras: [rgb_static]
+image_size: 32
+action_key: actions
+state_dim: 15
+control_hz: 10
+paired_frac: 0.05
+paired_fracs: [0.05, 0.1, 1.0]
+n_episodes: 200
+n_stages: 4
+frames_per_stage: [8, 16]
+time_warp: 0.3
+pause_prob: 0.1
+off_task_frac: 0.2
+injection:
+  rho: 0.0
+  source: random_clips

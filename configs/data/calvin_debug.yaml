@@ -1,0 +1,22 @@
+name: calvin_debug
+dataset: calvin
+variant: debug
+raw_dir: ${paths.data_root}/raw/calvin/debug
+processed_dir: ${paths.data_root}/processed/${data.name}
+features_dir: ${paths.data_root}/features/${data.name}
+splits_dir: ${paths.data_root}/splits/${data.name}
+cameras: [rgb_static]        # rgb_gripper optional (Step 1 decision)
+image_size: 224
+action_key: rel_actions
+state_dim: 15
+control_hz: 30
+paired_frac: 0.05
+paired_fracs: [0.01, 0.05, 0.1, 0.25, 1.0]
+chain:                       # K7: chain consecutive annotated windows into pseudo-long-horizon episodes
+  enabled: true
+  max_windows: 3
+  max_gap_frames: 64
+  connector: ", then "
+injection:
+  rho: 0.0
+  source: other_tasks        # other_tasks | libero_90 | random_clips | bridge (Phase 2)

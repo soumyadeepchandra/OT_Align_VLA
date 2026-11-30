@@ -1,0 +1,5 @@
+name: alignment
+recall_ks: [1, 5]
+mutual_knn_ks: [5, 10, 20]
+n_bootstrap: 1000
+max_items: 5000

@@ -1,0 +1,7 @@
+heads:
+  hidden: 1024
+  n_layers: 2
+  layernorm: true
+  dropout: 0.1
+  l2_normalize: true
+  init_from_teacher: true    # warm start from GCCA projections when dims allow

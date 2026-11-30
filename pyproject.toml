@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sot_vla"
+version = "0.0.1"
+description = "SOT-VLA: semi-supervised V-L-A alignment via partial structural optimal transport"
+requires-python = ">=3.8"
+# Runtime deps are pinned per-environment in environment/*.yml (D-00.2); keep this list minimal
+# so that `pip install -e .` works in all three envs (train py3.10, calvin/libero py3.8).
+dependencies = ["numpy", "omegaconf>=2.3", "pyyaml"]
+
+[project.optional-dependencies]
+train = ["torch>=2.1", "hydra-core==1.3.2", "scipy", "pandas", "pyarrow", "einops", "zarr"]
+dev = ["pytest", "ruff", "black", "pre-commit"]
+
+[tool.setuptools.packages.find]
+include = ["sot_vla*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# UP006/UP007/UP035: keep `from __future__ import annotations` + typing aliases importable on py3.8
+ignore = ["UP006", "UP007", "UP031", "UP035", "UP045", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "gpu: needs a CUDA device (skipped automatically when none is visible)",
+  "slow: > 30 s on CPU",
+]

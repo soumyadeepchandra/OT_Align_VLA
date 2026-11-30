@@ -1,0 +1,22 @@
+# --- run outputs (never committed)
+logs/
+results/
+checkpoints/
+outputs/
+multirun/
+wandb/
+# --- data: only README / split files are versioned
+data/raw/
+data/processed/
+data/features/
+# --- python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv*/
+.ipynb_checkpoints/

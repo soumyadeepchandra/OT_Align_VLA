@@ -1,0 +1,8 @@
+modality: action
+name: fast
+kind: fast                   # optional adapter around the FAST tokenizer; skipped if not installable
+hf_id: physical-intelligence/fast
+out_dim: 256
+H: ${chunk.H}
+action_dim: ${chunk.action_dim}
+state_dim: ${chunk.state_dim}

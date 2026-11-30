@@ -1,0 +1,9 @@
+modality: language
+name: t5_base
+hf_id: google-t5/t5-base
+pooling: mean                # mean over encoder tokens (attention-masked)
+normalize: true
+out_dim: 768
+max_length: 64
+dtype: fp16
+batch_size: 512

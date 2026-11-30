@@ -1,0 +1,29 @@
+# LIBERO simulator rollouts (robosuite / MuJoCo). Python pinned by the LIBERO repo (D-00.2).
+# Create:
+#   conda env create -f environment/env_libero.yml && conda activate sotvla-libero
+#   git clone https://github.com/Lifelong-Robot-Learning/LIBERO.git third_party/LIBERO
+#   (cd third_party/LIBERO && pip install -e .)
+#   pip install -e .
+# Headless: export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl EGL_DEVICE_ID=<gpu>
+name: sotvla-libero
+channels: [conda-forge]
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.1.2
+      - transformers>=4.36,<4.47
+      - sentence-transformers>=2.2,<3.1
+      - timm
+      - numpy<1.24
+      - omegaconf>=2.3
+      - hydra-core==1.3.2
+      - robosuite==1.4.0
+      - mujoco==2.3.7
+      - bddl==1.0.1
+      - h5py
+      - imageio[ffmpeg]
+      - easydict
+      - cloudpickle
+      - gym==0.25.2

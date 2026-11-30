@@ -1,0 +1,9 @@
+defaults:
+  - stage1_paired
+  - _self_
+name: stage2
+stage: 2
+batch:
+  unpaired: ${ot.klot.batch_size}
+losses:
+  pot: true

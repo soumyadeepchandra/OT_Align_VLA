@@ -1,0 +1,14 @@
+# Launcher spec (not a Hydra config group): expanded by sot_vla.utils.experiment.expand_experiment.
+# Each sweep = fixed overrides x cartesian grid -> one job per combination.
+name: smoke
+description: Tiny synthetic sanity grid used to test config expansion (Step 0).
+sweeps:
+  - name: stages
+    overrides: {data: synthetic, train.steps: 10}
+    grid:
+      train: [stage1_paired, stage2_pklot, stage3_fgw, stage4_cycle]
+      seed: [0]
+  - name: budget
+    overrides: {data: synthetic, train: stage2_pklot, ot: sinkhorn}
+    grid:
+      data.paired_frac: [0.05, 1.0]

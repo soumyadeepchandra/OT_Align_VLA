@@ -1,0 +1,61 @@
+# Root Hydra config (D-00.1). Every key is documented in configs/README.md (enforced by tests).
+defaults:
+  - data: calvin_D
+  - encoders@enc.vision: vision_dinov2_b14
+  - encoders@enc.language: lang_mpnet
+  - encoders@enc.action: action_ae
+  - ot: partial
+  - model: policy_latent
+  - train: stage2_pklot
+  - eval: calvin
+  - _self_
+
+seed: 0
+run_name: ${train.name}_${data.name}_p${data.paired_frac}_s${seed}
+paths:
+  data_root: ./data
+  out_root: ./results
+  ckpt_root: ./checkpoints
+  log_root: ./logs
+  run_dir: ${paths.out_root}/${run_name}
+
+dims:            # single place code reads embedding sizes from (D-00.4: d_v/d_l/d_a follow the encoder)
+  d_v: ${enc.vision.out_dim}     # 768 for DINOv2 ViT-B/14 CLS
+  d_l: ${enc.language.out_dim}   # 768 for all-mpnet-base-v2
+  d_a: ${enc.action.out_dim}     # 256 for the chunk-AE latent
+  d_z: 512                       # shared V-L-A space
+chunk:
+  H: 10
+  action_dim: 7
+  state_dim: ${data.state_dim}
+
+loss_weights:
+  beta_align: 1.0
+  lambda_pot: 0.5
+  lambda_fgw: 0.1
+  lambda_cycle: 0.0
+  lambda_mn: {VL: 1.0, VA: 1.0, LA: 1.0}
+
+hardware:
+  device: cuda               # cuda | cpu
+  gpu_ids: null              # null = all visible; launcher sets CUDA_VISIBLE_DEVICES per job
+  precision: bf16            # bf16 | fp32 (A40: bf16, D-00.5)
+  tf32: true
+  compile: false             # torch.compile only after a measured speed-up (plan 0.3b)
+  num_workers: 8             # dataloader workers; set from docs/HARDWARE.md
+  distributed: false         # Phase 1: one run per GPU, no DDP (D-00.6)
+
+logging:
+  backend: tensorboard       # tensorboard | wandb | none ; a metrics.jsonl trail is always written
+  wandb_project: sot-vla
+  wandb_entity: null
+  log_every: 50
+
+hydra:
+  run:
+    dir: ${paths.log_root}/hydra/${run_name}
+  sweep:
+    dir: ${paths.log_root}/hydra_multirun
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false

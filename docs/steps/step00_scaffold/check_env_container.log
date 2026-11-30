@@ -1,0 +1,28 @@
+== check_env: env=train python=3.10.20 (/home/user/.venv-sotvla/bin/python)
+[OK  ] import torch                           2.14.1+cu130
+[FAIL] import torchvision                     ModuleNotFoundError: No module named 'torchvision'
+[FAIL] import transformers                    ModuleNotFoundError: No module named 'transformers'
+[FAIL] import timm                            ModuleNotFoundError: No module named 'timm'
+[FAIL] import sentence_transformers           ModuleNotFoundError: No module named 'sentence_transformers'
+[OK  ] import hydra                           1.3.2
+[OK  ] import omegaconf                       2.3.1
+[OK  ] import numpy                           2.2.6
+[OK  ] import scipy                           1.15.3
+[OK  ] import pandas                          2.3.3
+[OK  ] import pyarrow                         25.0.1
+[FAIL] import zarr                            ModuleNotFoundError: No module named 'zarr'
+[FAIL] import h5py                            ModuleNotFoundError: No module named 'h5py'
+[OK  ] import einops                          0.8.2
+[FAIL] import ot                              ModuleNotFoundError: No module named 'ot'
+[WARN] import tensorboard                     ModuleNotFoundError: No module named 'tensorboard'
+[WARN] import wandb                           ModuleNotFoundError: No module named 'wandb'
+[OK  ] import pytest                          9.2.0
+[OK  ] import sot_vla                         0.0.1
+[OK  ] hardware                               cpus=4 ram=16.5GB free_disk(/home/user/OT_Align_VLA/data)=58.2GB
+[WARN] nvidia-smi                             not on PATH
+[WARN] torch.cuda.is_available                count=0 cuda=13.0
+[WARN] HF facebook/dinov2-base                ModuleNotFoundError: No module named 'huggingface_hub'
+[WARN] HF sentence-transformers/all-mpnet-base-v2 ModuleNotFoundError: No module named 'huggingface_hub'
+[WARN] HF google/siglip-base-patch16-224      ModuleNotFoundError: No module named 'huggingface_hub'
+[WARN] HF google-t5/t5-base                   ModuleNotFoundError: No module named 'huggingface_hub'
+== check_env train: FAIL (26 checks, 7 required failures)

@@ -1,0 +1,8 @@
+modality: action
+name: dct
+kind: dct                    # truncated DCT per action dim, exact (lossy) inverse, no training
+n_coeffs: 5                  # kept coefficients per dim -> out_dim = n_coeffs * action_dim
+out_dim: 35
+H: ${chunk.H}
+action_dim: ${chunk.action_dim}
+state_dim: ${chunk.state_dim}

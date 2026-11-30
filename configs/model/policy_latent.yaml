@@ -1,0 +1,14 @@
+# (a) latent-action policy: transformer -> z_hat^A -> action-AE latent -> frozen decoder (K3 option a).
+defaults:
+  - heads
+  - _self_
+name: policy_latent
+policy:
+  type: latent               # latent | direct | retrieval
+  history: 4                 # h: number of past frames
+  d_model: 512
+  n_layers: 4
+  n_heads: 8
+  dropout: 0.1
+  use_state_token: true
+  execution: open_loop       # open_loop | temporal_ensemble

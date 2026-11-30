@@ -1,0 +1,6 @@
+# Balanced entropic OT (SOTAlign-style KLOT baseline): tau = 1, no sink.
+defaults:
+  - partial
+  - _self_
+name: sinkhorn
+tau: 1.0

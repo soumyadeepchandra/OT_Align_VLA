@@ -1,0 +1,7 @@
+defaults:
+  - stage2_pklot
+  - _self_
+name: stage3
+stage: 3
+losses:
+  fgw: true

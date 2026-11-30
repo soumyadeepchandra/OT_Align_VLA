@@ -1,0 +1,9 @@
+name: calvin
+suite: task_D_D
+n_chains: 1000               # PoC uses 250 (label every table)
+chain_len: 5
+ep_len: 360                  # max steps per subtask (CALVIN standard)
+num_workers: null            # null -> cpu_cores // 4 (plan 0.3b)
+seeds: [0]
+save_failure_videos: 5
+render_backend: egl

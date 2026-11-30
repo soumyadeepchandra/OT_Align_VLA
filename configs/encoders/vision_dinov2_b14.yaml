@@ -1,0 +1,10 @@
+modality: vision
+name: dinov2_b14
+hf_id: facebook/dinov2-base
+pooling: cls                 # cls | mean_patch | cls_mean_patch (concat -> 2x dim)
+out_dim: 768
+input_size: 224
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+dtype: fp16
+batch_size: 256

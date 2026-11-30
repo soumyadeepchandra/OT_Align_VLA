@@ -1,0 +1,20 @@
+name: libero_goal
+dataset: libero
+variant: libero_goal
+raw_dir: ${paths.data_root}/raw/libero/libero_goal
+processed_dir: ${paths.data_root}/processed/${data.name}
+features_dir: ${paths.data_root}/features/${data.name}
+splits_dir: ${paths.data_root}/splits/${data.name}
+cameras: [agentview_rgb]     # eye_in_hand_rgb optional
+image_size: 224
+flip_images: true            # LIBERO hdf5 frames are stored upside-down (Step 1 decision)
+action_key: actions
+state_dim: 9                 # ee pos(3) + ee ori(3) + gripper(2) + pad/1 — finalised in Step 1
+control_hz: 20
+paired_frac: 0.05
+paired_fracs: [0.01, 0.05, 0.1, 0.25, 1.0]
+instruction_split: [" and ", " then ", ", then "]   # K7: multi-step LIBERO instructions
+unpaired_pool_suites: [libero_90]
+injection:
+  rho: 0.0
+  source: libero_90

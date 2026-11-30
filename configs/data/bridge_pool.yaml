@@ -1,0 +1,19 @@
+# Phase 2: Bridge V2 subset as a cross-source unpaired pool (stub dataloader in Phase 1).
+name: bridge_pool
+dataset: bridge
+variant: bridge_v2_subset
+raw_dir: ${paths.data_root}/raw/bridge_v2
+processed_dir: ${paths.data_root}/processed/${data.name}
+features_dir: ${paths.data_root}/features/${data.name}
+splits_dir: ${paths.data_root}/splits/${data.name}
+cameras: [image_0]
+image_size: 224
+action_key: action
+state_dim: 7
+control_hz: 5
+max_episodes: 10000
+paired_frac: 0.05
+paired_fracs: [0.05]
+injection:
+  rho: 0.0
+  source: other_tasks

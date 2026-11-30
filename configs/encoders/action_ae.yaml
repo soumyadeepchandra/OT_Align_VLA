@@ -1,0 +1,17 @@
+modality: action
+name: chunk_ae
+kind: chunk_ae               # trained on action chunks only, then frozen (Step 2)
+out_dim: 256
+H: ${chunk.H}
+action_dim: ${chunk.action_dim}
+state_dim: ${chunk.state_dim}
+condition_on_state: true
+hidden: 512
+n_layers: 3
+ckpt: ${paths.ckpt_root}/action_ae/${data.name}/best.pt
+train:
+  steps: 50000
+  batch_size: 1024
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  gripper_bce_weight: 1.0

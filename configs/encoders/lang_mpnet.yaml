@@ -1,0 +1,9 @@
+modality: language
+name: mpnet
+hf_id: sentence-transformers/all-mpnet-base-v2
+pooling: mean                # sentence-transformers mean pooling
+normalize: true
+out_dim: 768
+max_length: 64
+dtype: fp16
+batch_size: 512

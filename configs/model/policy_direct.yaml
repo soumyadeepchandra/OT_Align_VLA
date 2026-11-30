@@ -1,0 +1,7 @@
+# (b) direct action-regression baseline (K3 option b).
+defaults:
+  - policy_latent
+  - _self_
+name: policy_direct
+policy:
+  type: direct

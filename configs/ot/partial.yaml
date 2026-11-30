@@ -1,0 +1,30 @@
+# Partial (sink-augmented) entropic OT. Conventions: sot_vla/ot/README.md (K1, K2).
+name: partial
+cost: one_minus_cos          # one_minus_cos | neg_affinity (K2: solver always minimises a cost)
+eps_student: 0.05
+eps_teacher: 0.03
+tau: 0.8                     # transported real mass; 1.0 == balanced
+tau_mode: fixed              # fixed | prior (penalise |sink - (1 - tau0)|)
+tau_prior_weight: 1.0
+sink_dummy_cost: 1.0e4       # K1: large positive (masked in log-domain), NOT -inf
+n_iters: 100
+tol: 1.0e-6
+eps_scaling: false
+eps_scaling_steps: 5
+allow_fp64_gpu: false        # guard: float64 on GPU raises unless true (A40 FP64 is ~1/64 FP32)
+klot:
+  batch_size: 4096           # per side on A40; 8192 max; 32k deferred to H200
+  max_batch_size: 8192
+  kl_over: augmented         # augmented | real_block (ablation)
+fgw:
+  alpha: 0.5                 # weight of the structural (GW) term
+  gamma: 0.5                 # K6: weight of temporal distance inside D
+  outer_iters: 10
+  backend: user              # user | reference (K4)
+  user_code_path: ot/fgw/partial_ot
+  pairs: [VA, LA]            # VL is an ablation switch
+  max_episode_len: 128
+  low_rank: false            # TODO hook (Phase 2)
+cycle:
+  r_min: 0.1                 # K5: skip rows whose real mass ratio is below this
+  clamp_eps: 1.0e-8

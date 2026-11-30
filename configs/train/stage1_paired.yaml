@@ -1,0 +1,31 @@
+# Stage 1: paired-only baseline, L_BC + beta * L_align.
+name: stage1
+stage: 1
+steps: 50000
+lr: 3.0e-4
+weight_decay: 1.0e-4
+warmup_steps: 1000
+lr_schedule: cosine
+grad_clip: 1.0
+ema: {enabled: false, decay: 0.999}
+batch:
+  paired: 256                # B_p
+  unpaired: 4096             # B_u per side (OT batch; follows ot.klot.batch_size)
+  episodes: 8                # B_e
+losses:
+  bc: true
+  align: true
+  pot: false
+  fgw: false
+  cycle: false
+align:
+  kind: infonce              # infonce | siglip
+  init_temperature: 0.07
+  learn_temperature: true
+bc:
+  latent_weight: 1.0         # K3 option a: ||z_hat^A - z^A||^2
+  action_recon_weight: 1.0   # K3: ||dec(z_hat^A) - a_{t:t+H}||_1 through the frozen decoder
+ckpt_every: 5000
+eval_every: 2500
+val_frac: 0.05
+resume: true

@@ -1,0 +1,8 @@
+name: libero
+suite: libero_10
+n_trials: 50                 # per task; PoC uses 20
+max_steps: 520
+num_workers: null
+seeds: [0]
+save_failure_videos: 5
+render_backend: egl
